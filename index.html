@@ -63,19 +63,77 @@ header{display:flex;gap:6px;align-items:stretch;margin-bottom:6px}
 .sheet p{text-align:left;font-size:13px;line-height:1.7}
 .hidden{display:none!important}
 small.note{color:#b8b0e8;font-size:11px}
+
+/* --- apply screen --- */
+#panel.apply{background:transparent;border:none;padding:0;min-height:0}
+.apptabs{display:flex;gap:6px;margin-bottom:6px}
+.apptab{flex:1;background:#241f5e;border:1px solid #4a4390;color:#cfc8ff;border-radius:10px;padding:8px 4px;font-size:13px;font-weight:bold;font-family:inherit;cursor:pointer}
+.apptab.sel{background:#b3402e;border-color:#ffd98a;color:#fff}
+.stage{position:relative;border:2px solid #4a4390;border-radius:12px;overflow:hidden;text-align:center;padding:14px 10px 0;background:linear-gradient(#1a1750 0 55%,#3a2a18 55% 100%)}
+.stage::before{content:"";position:absolute;left:50%;top:8px;transform:translateX(-50%);width:150px;height:190px;background:linear-gradient(rgba(255,205,120,.35),rgba(255,180,90,.12));border:3px solid #5a3d1e;border-bottom:none;border-radius:6px 6px 0 0}
+.stage .lamp{position:absolute;top:16px;font-size:11px;color:#ffd98a;text-shadow:0 0 8px #f5a83d}
+.stage img.big{position:relative;height:180px;max-width:80%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 6px 4px rgba(0,0,0,.6))}
+.stage .who{position:relative;font-size:12px;color:#ffe9c4;text-shadow:0 1px 2px #000;padding-bottom:8px}
+.contract{background:#f3ead8;color:#33261a;border-radius:4px 4px 10px 10px;padding:12px 14px;margin-top:8px;box-shadow:0 3px 0 #c9b896}
+.contract h2{color:#8a2f1e!important;text-align:center;letter-spacing:.3em;border-bottom:2px solid #b3402e;padding-bottom:5px}
+.contract .nm{font-size:20px;font-weight:bold;text-align:center;margin:4px 0}
+.contract table{width:100%;border-collapse:collapse;font-size:13px}
+.contract td{padding:4px 2px;border-bottom:1px dashed #c9b896}
+.contract td:first-child{width:88px;font-weight:bold;color:#8a2f1e}
+.contract .desc{font-size:13px;line-height:1.6;margin:8px 0 2px}
+.roomchoice{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 4px}
+.roomchoice button{background:#fff8ea;border:2px solid #c9b896;border-radius:8px;padding:8px 2px;font-family:inherit;font-size:12px;font-weight:bold;color:#33261a;cursor:pointer;line-height:1.4}
+.roomchoice button small{display:block;font-size:10px;font-weight:normal;color:#8a6a3d}
+.roomchoice button.sel{border-color:#b3402e;background:#ffe3c4;box-shadow:0 0 0 2px #b3402e inset}
+.roomchoice button:disabled{opacity:.45;cursor:default}
+.verdict{display:flex;gap:8px;margin-top:10px}
+.verdict .btn{flex:1;margin:0;padding:15px 6px;font-size:16px}
+.btn.stampbtn{background:#b3402e}
+.btn.passbtn{background:transparent;border:2px solid #6a62b8;color:#cfc8ff}
+.toplace{width:100%;margin-top:10px;padding:14px;font-size:15px}
+/* --- battle screen --- */
+#log{background:linear-gradient(#8a2f1e,#b3402e);border:2px solid #ffd98a;border-radius:10px;padding:10px 12px;font-size:16px;font-weight:bold;line-height:1.5;min-height:52px;margin:0 0 6px;text-align:center;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+#log .sub{display:block;font-size:11px;font-weight:normal;opacity:.85}
+#building.battle{border-color:#b3402e;box-shadow:0 0 18px rgba(179,64,46,.45);cursor:pointer}
+.room.hl{border-color:#ffd98a;box-shadow:0 0 0 3px #ffd98a,0 0 16px rgba(255,217,138,.9);z-index:6}
+.room .foes{top:22px;flex-wrap:wrap}
+.room .foe{background:rgba(20,10,30,.55);border-radius:6px;padding:1px 2px}
+.room .foe img{height:44px}
+.room .foe .fn{font-size:8px;color:#ffb3a8;font-weight:bold;line-height:1.2;white-space:nowrap}
+.room .foe .fhp{font-size:9px;color:#fff;font-weight:bold;line-height:1.2}
+.room .hpbar{width:40px;height:5px}
+.reshp{position:relative;z-index:3;margin:1px 4px 0}
+.reshp .bar{height:6px;background:#2a1a08;border:1px solid rgba(0,0,0,.5);border-radius:3px;overflow:hidden}
+.reshp .bar i{display:block;height:100%;background:#7ed957}
+.reshp .bar i.low{background:#ff7a6b}
+.reshp .num{font-size:9px;font-weight:bold;color:#fff;text-shadow:0 1px 2px #000;line-height:1.3}
+.room img.res.down{filter:grayscale(1) brightness(.6);transform:rotate(-8deg)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.shake{animation:shake .35s 2}
+@keyframes flashred{0%{filter:brightness(2.2) sepia(1) hue-rotate(-40deg)}100%{filter:none}}
+.flash{animation:flashred .6s}
+.dmgpop{position:absolute;top:34%;left:50%;transform:translateX(-50%);z-index:9;font-size:24px;font-weight:bold;color:#ff5a4d;text-shadow:0 2px 0 #fff,0 3px 6px #000;animation:dmgup 1.2s forwards;pointer-events:none}
+.dmgpop.ally{color:#ffd98a}
+@keyframes dmgup{0%{opacity:0;margin-top:10px}20%{opacity:1}100%{opacity:0;margin-top:-26px}}
+#core.hit{animation:shake .35s 2,pulse 2.2s infinite;background:radial-gradient(circle at 50% 60%,#ffb3a8,#e04a3a 55%,#8a2f1e);color:#fff}
+.queue{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11px;margin:4px 0}
+.queue img{height:30px;image-rendering:pixelated;vertical-align:middle}
+.queue .qside{background:#241f5e;border:1px solid #4a4390;border-radius:8px;padding:3px 6px}
+.battlebtns{display:flex;gap:8px;margin-top:8px}
+.battlebtns .btn{flex:1;margin:0;padding:13px 4px}
 </style>
 </head>
 <body>
 <div id="app">
   <header id="status"></header>
   <div id="forecast"></div>
+  <div id="log" class="hidden"></div>
   <div id="building">
     <div id="roof"><span id="core">核</span><div id="roofline"></div></div>
     <div class="arrow" id="arrL">玄関→</div><div class="arrow" id="arrR">←壁</div>
     <div id="rooms"></div>
   </div>
   <div id="panel"></div>
-  <div id="log" class="hidden"></div>
 </div>
 <div id="overlay" class="overlay"></div>
 <script>
@@ -106,7 +164,7 @@ const WEEKS=[
  {foes:['swordsman','shikigami','apprentice','oni','oni','oni','oni','nekomata','fox'],text:'両側同時襲撃。引き抜き狐も混じってる。ここを守れば増築や。'},
 ];
 const SAVE_KEY='borohiraya-save-v1';
-let S=null, selRoom=null, selApp=null, battle=null, battleTimer=null;
+let S=null, selRoom=null, selApp=0, selApplyRoom=null, battle=null, battleTimer=null, battleAuto=true;
 function rng(){S.seed=(S.seed*1664525+1013904223)>>>0;return S.seed/4294967296;}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function newGame(){
@@ -117,7 +175,7 @@ function newGame(){
 }
 function residents(){return S.rooms.map(r=>r.res).filter(Boolean);}
 function startWeek(first){
- S.phase='apply';S.actions=2;S.plan={};S.pendingDiss={};selRoom=null;selApp=null;
+ S.phase='apply';S.actions=2;S.plan={};S.pendingDiss={};selRoom=null;selApp=0;selApplyRoom=null;
  const pool=Object.keys(RES).filter(id=>!residents().includes(id)&&!S.departed.includes(id));
  S.applicants=shuffle(pool.slice()).slice(0,2);
  save();
@@ -141,21 +199,41 @@ function atkOf(roomIdx,foeKind){
  return Math.max(1,a);
 }
 // ---------- battle ----------
+// ルールは従来通り。表示用に「出来事1件=1ステップ」で記録する。
 function runBattle(){
  const plan=WEEKS[S.week-1].foes;
  const queue={L:[],R:[]};
  plan.forEach(t=>queue[FOE[t].side].push(t));
  const foes=[];let uid=0;
  const endurance={},fought={},foxDiss={},stolen=[];
- residents().forEach(id=>{endurance[id]=(id==='zashiki'?5:11);});
+ const maxEnd={};
+ residents().forEach(id=>{endurance[id]=(id==='zashiki'?5:11);maxEnd[id]=endurance[id];});
  const envState=S.rooms.map(r=>({env:r.env,leak:r.leak.slice()}));
  let core=S.core;const steps=[];
- const snap=(logs)=>steps.push({logs,core,
-   foes:foes.filter(f=>f.hp>0&&!f.gone).map(f=>({type:f.type,pos:f.pos,hp:f.hp,max:f.max})),
+ const snap=(text,opt)=>{
+  opt=opt||{};
+  const foeSig=foes.filter(f=>f.hp>0&&!f.gone).map(f=>f.uid+':'+f.pos+':'+f.hp).join(',');
+  const endSig=Object.keys(endurance).map(k=>endurance[k]).join(',');
+  const last=steps[steps.length-1];
+  // 状態が変わらない同一イベントの連続（足止めの繰り返し等）は畳む
+  if(last&&last.text===text&&last._foeSig===foeSig&&last._endSig===endSig&&last.core===core)return;
+  steps.push({_foeSig:foeSig,_endSig:endSig,text,sub:opt.sub||'',hl:opt.hl||[],shakeRoom:(opt.shakeRoom===undefined?null:opt.shakeRoom),
+   dmg:(opt.dmg===undefined?null:opt.dmg),dmgRoom:(opt.dmgRoom===undefined?null:opt.dmgRoom),dmgAlly:!!opt.dmgAlly,
+   coreHit:!!opt.coreHit,core,
+   foes:foes.filter(f=>f.hp>0&&!f.gone).map(f=>({uid:f.uid,type:f.type,pos:f.pos,hp:f.hp,max:f.max})),
+   endurance:Object.assign({},endurance),maxEnd,stolen:stolen.slice(),
+   queueL:queue.L.slice(),queueR:queue.R.slice(),
    env:envState.map(e=>e.env)});
- snap(['襲撃が始まった。住人たち、出番やで。']);
+ };
+ const enterEvents=(f)=>{
+  if(f.type==='shikigami'&&envState[f.pos].env){
+   envState[f.pos].env=null;
+   snap('式神使いが'+(101+f.pos)+'号室の変質を打ち消した！',{hl:[f.pos],shakeRoom:f.pos});
+  }
+ };
+ snap('襲撃が始まった！',{sub:'住人たち、出番やで。'});
  for(let turn=1;turn<=30;turn++){
-  const logs=[];
+  const before=steps.length;
   for(const side of['L','R']){
    if(queue[side].length){
     const type=queue[side].shift(),d=FOE[type];
@@ -163,8 +241,9 @@ function runBattle(){
     const f={uid:uid++,type,side,pos,hp:d.hp,max:d.hp,delayed:false,slowed:false,entered:new Set()};
     if(turn===1&&((side==='L'&&(S.plan.seal||S.plan.corridor))||(side==='R'&&(S.plan.wall||S.plan.corridor))))f.delayed=true;
     foes.push(f);
-    logs.push((side==='L'?'玄関から':'壁から')+d.n+'が'+(d.jump?'中央へ跳び込んだ！':'侵入した。'));
-    enterRoom(f,envState,logs);
+    snap((side==='L'?'玄関から':'壁から')+d.n+'が'+(d.jump?(101+pos)+'号室へ跳び込んだ！':(101+pos)+'号室に侵入した！'),
+     {hl:[pos],sub:d.desc});
+    enterEvents(f);
    }
   }
   // fox effect
@@ -173,8 +252,9 @@ function runBattle(){
    if(rid&&!stolen.includes(rid)){
     foxDiss[rid]=(foxDiss[rid]||0)+3;
     const total=(S.diss[rid]||0)+(S.pendingDiss[rid]||0)+foxDiss[rid];
-    if(total>=8){stolen.push(rid);f.gone=true;logs.push('引き抜き狐が'+RES[rid].n+'を連れて行った……！');}
-    else logs.push('引き抜き狐が'+RES[rid].n+'に甘い言葉をかけてる。不満+3');
+    if(total>=8){stolen.push(rid);f.gone=true;
+     snap('引き抜き狐が'+RES[rid].n+'を連れて行った……！',{hl:[f.pos],shakeRoom:f.pos});}
+    else snap('引き抜き狐が'+RES[rid].n+'に甘い言葉をかけてる',{hl:[f.pos],sub:RES[rid].n+'の不満+3（合計'+total+'）'});
    }
   }
   // residents attack
@@ -186,50 +266,59 @@ function runBattle(){
    if(!targets.length)continue;
    targets.sort((a,b)=>{const da=a.side==='L'?3-a.pos:a.pos,db=b.side==='L'?3-b.pos:b.pos;return da-db||a.hp-b.hp;});
    const t=targets[0];
-   // temporary env for atk calc
    const saved=S.rooms.map(r=>({env:r.env,leak:r.leak}));
    S.rooms.forEach((r,j)=>{r.env=envState[j].env;r.leak=envState[j].leak;});
    const dmg=atkOf(i,FOE[t.type].kind);
    S.rooms.forEach((r,j)=>{r.env=saved[j].env;r.leak=saved[j].leak;});
    t.hp-=dmg;fought[id]=true;
-   logs.push(RES[id].n+'の攻撃！ '+FOE[t.type].n+'に'+dmg+'ダメージ。');
-   if(t.hp<=0)logs.push(FOE[t.type].n+'を追い払った！');
+   snap(RES[id].n+'の攻撃！ '+FOE[t.type].n+'に'+dmg+'ダメージ',
+    {hl:[i,t.pos],shakeRoom:t.pos,dmg,dmgRoom:t.pos,
+     sub:FOE[t.type].n+'のHP '+Math.max(0,t.hp)+' / '+t.max});
+   if(t.hp<=0)snap(FOE[t.type].n+'を追い払った！',{hl:[t.pos]});
   }
   // foes attack residents
   for(const f of foes.filter(f=>f.hp>0&&!f.gone)){
    const rid=S.rooms[f.pos].res;
    if(rid&&!stolen.includes(rid)&&endurance[rid]>0&&FOE[f.type].atk>0){
     endurance[rid]-=FOE[f.type].atk;
-    if(endurance[rid]<=0)logs.push(RES[rid].n+'はやられて動けへん……');
+    snap(FOE[f.type].n+'の攻撃！ '+RES[rid].n+'に'+FOE[f.type].atk+'ダメージ',
+     {hl:[f.pos],shakeRoom:f.pos,dmg:FOE[f.type].atk,dmgRoom:f.pos,dmgAlly:true,
+      sub:RES[rid].n+'の耐久 '+Math.max(0,endurance[rid])+' / '+maxEnd[rid]});
+    if(endurance[rid]<=0)snap(RES[rid].n+'はやられて動けへん……',{hl:[f.pos],sub:'この襲撃ではもう戦えへん。不満+3'});
    }
   }
   // advance
   for(const f of foes.filter(f=>f.hp>0&&!f.gone)){
    const rid=S.rooms[f.pos].res;
-   let hold=false;
-   if(f.delayed){hold=true;f.delayed=false;logs.push(FOE[f.type].n+'は間取りに阻まれて進めへん。');}
-   else if(rid==='nurikabe'&&!stolen.includes(rid)){hold=true;logs.push('ぬりかべが'+FOE[f.type].n+'を足止めしてる。');}
-   else if(rid==='joro'&&!stolen.includes(rid)&&!f.slowed){hold=true;f.slowed=true;logs.push('絡新婦の糸が'+FOE[f.type].n+'に絡んだ。');}
-   if(hold)continue;
+   let hold=false,holdText=null;
+   if(f.delayed){hold=true;f.delayed=false;holdText=FOE[f.type].n+'は間取りに阻まれて進めへん';}
+   else if(rid==='nurikabe'&&!stolen.includes(rid)){hold=true;holdText='ぬりかべが'+FOE[f.type].n+'を足止めしてる';}
+   else if(rid==='joro'&&!stolen.includes(rid)&&!f.slowed){hold=true;f.slowed=true;holdText='絡新婦の糸が'+FOE[f.type].n+'に絡んだ';}
+   if(hold){snap(holdText,{hl:[f.pos],sub:(101+f.pos)+'号室で足止め'});continue;}
+   const from=f.pos;
    const step=(FOE[f.type].fast?2:1)*(f.side==='L'?1:-1);
    f.pos+=step;
    if(f.pos>3||f.pos<0){
     f.gone=true;
-    if(FOE[f.type].core>0){core-=FOE[f.type].core;logs.push(FOE[f.type].n+'が突破して核を削った！ 核-'+FOE[f.type].core);}
-    else logs.push(FOE[f.type].n+'は去って行った。');
-   }else enterRoom(f,envState,logs);
+    if(FOE[f.type].core>0){core-=FOE[f.type].core;
+     snap(FOE[f.type].n+'が突破して核を削った！ 核-'+FOE[f.type].core,
+      {hl:[from],shakeRoom:from,dmg:FOE[f.type].core,dmgRoom:from,coreHit:true,sub:'核の体力 '+Math.max(0,core)});}
+    else snap(FOE[f.type].n+'は去って行った。',{hl:[from]});
+   }else{
+    snap(FOE[f.type].n+'が'+(101+f.pos)+'号室へ進んだ',{hl:[from,f.pos],
+     sub:f.side==='L'?'玄関側から奥へ進んでる':'壁側から奥へ進んでる'});
+    enterEvents(f);
+   }
   }
-  snap(logs.length?logs:['静まり返ってる……']);
+  if(steps.length===before&&!foes.some(f=>f.hp>0&&!f.gone))snap('静まり返ってる……',{});
   if(core<=0)break;
   if(!queue.L.length&&!queue.R.length&&!foes.some(f=>f.hp>0&&!f.gone))break;
  }
- return {steps,core,stolen,fought,endurance,foxDiss,envState};
-}
-function enterRoom(f,envState,logs){
- if(f.type==='shikigami'&&envState[f.pos].env){
-  logs.push('式神使いが'+(101+f.pos)+'号室の変質を打ち消した！');
-  envState[f.pos].env=null;
+ if(core>0){
+  const remain=foes.some(f=>f.hp>0&&!f.gone);
+  snap(remain?'夜が明けて、敵は退いて行った':'襲撃をしのいだ！',{sub:'核の体力 '+core+'。精算へ進むで。'});
  }
+ return {steps,core,stolen,fought,endurance,foxDiss,envState};
 }
 function settle(b){
  const lines=[];S.core=b.core;
@@ -284,40 +373,86 @@ function settle(b){
 // ---------- UI ----------
 const $=id=>document.getElementById(id);
 function render(battleSnap){
+ const coreNow=battleSnap?battleSnap.core:S.core;
  $('status').innerHTML=
   '<div class="stat">第1章<b>'+S.week+'週目</b></div>'+
-  '<div class="stat'+(S.core<=10?' danger':'')+'">核の体力<b>'+Math.max(0,S.core)+'</b></div>'+
+  '<div class="stat'+(coreNow<=10?' danger':'')+'">核の体力<b>'+Math.max(0,coreNow)+'</b></div>'+
   '<div class="stat">妖気<b>'+S.youki+'</b></div>'+
   '<div class="stat">建物アクション<b>残り'+S.actions+'</b></div>';
  const wk=WEEKS[S.week-1];
  const counts={};wk.foes.forEach(t=>counts[t]=(counts[t]||0)+1);
  $('forecast').innerHTML='<b>今週の予告</b>　'+wk.text+'<div class="foes">'+
   Object.keys(counts).map(t=>'<span class="foe"><img src="'+SPR[t]+'">'+FOE[t].n+(counts[t]>1?'×'+counts[t]:'')+'</span>').join('')+'</div>';
+ // フェーズごとに画面の顔を変える
+ $('building').classList.toggle('hidden',S.phase==='apply');
+ $('building').classList.toggle('battle',S.phase==='battle');
+ $('forecast').classList.toggle('hidden',S.phase==='battle'||S.phase==='settle');
+ $('panel').classList.toggle('apply',S.phase==='apply');
+ if(S.phase!=='battle')$('log').classList.add('hidden');
  $('rooms').innerHTML=S.rooms.map((room,i)=>{
   const env=battleSnap?battleSnap.env[i]:room.env;
   const foes=battleSnap?battleSnap.foes.filter(f=>f.pos===i):[];
   const diss=room.res?(S.diss[room.res]||0):0;
-  return '<div class="room'+(selRoom===i?' sel':'')+'" onclick="tapRoom('+i+')">'+
+  const stolen=battleSnap&&room.res&&battleSnap.stolen.includes(room.res);
+  const hl=battleSnap&&battleSnap.hl.includes(i);
+  const shake=battleSnap&&battleSnap.shakeRoom===i;
+  let resHtml;
+  if(room.res&&!stolen){
+   const end=battleSnap?battleSnap.endurance[room.res]:null;
+   const maxEnd=battleSnap?battleSnap.maxEnd[room.res]:null;
+   const down=battleSnap&&end!==undefined&&end<=0;
+   resHtml='<img class="res'+(down?' down':'')+(shake?' shake flash':'')+'" src="'+SPR[room.res]+'">'+
+    '<div class="nm">'+RES[room.res].n+(down?'（戦闘不能）':'')+'</div>'+
+    (battleSnap&&end!==undefined
+      ?'<div class="reshp"><div class="bar"><i class="'+(end/maxEnd<=0.35?'low':'')+'" style="width:'+Math.max(0,end/maxEnd*100)+'%"></i></div><div class="num">耐久 '+Math.max(0,end)+' / '+maxEnd+'</div></div>'
+      :'<div class="diss">不満 '+'●'.repeat(Math.min(10,diss))+'○'.repeat(Math.max(0,10-diss))+'</div>');
+  }else{
+   resHtml='<div class="empty">'+(stolen?'連れて行かれた':'空室')+'</div><div class="nm">　</div><div class="diss">　</div>';
+  }
+  return '<div class="room'+(selRoom===i&&S.phase==='place'?' sel':'')+(hl?' hl':'')+'" onclick="tapRoom('+i+')">'+
    '<div class="no">'+(101+i)+'号室</div>'+
    (env?'<span class="envtag" style="background:'+ENV[env].c+'">'+ENV[env].n+'</span>':'')+
-   (foes.length?'<div class="foes">'+foes.map(f=>'<span class="foe"><img src="'+SPR[f.type]+'"><span class="hpbar"><i style="width:'+Math.max(0,f.hp/f.max*100)+'%"></i></span></span>').join('')+'</div>':'')+
-   (room.res?'<img class="res" src="'+SPR[room.res]+'"><div class="nm">'+RES[room.res].n+'</div><div class="diss">不満 '+'●'.repeat(Math.min(10,diss))+'○'.repeat(Math.max(0,10-diss))+'</div>'
-            :'<div class="empty">空室</div><div class="nm">　</div><div class="diss">　</div>')+
+   (foes.length?'<div class="foes">'+foes.map(f=>'<span class="foe"><img class="'+(shake?'shake flash':'')+'" src="'+SPR[f.type]+'"><div class="fn">'+FOE[f.type].n+'</div><span class="hpbar"><i style="width:'+Math.max(0,f.hp/f.max*100)+'%"></i></span><div class="fhp">HP '+Math.max(0,f.hp)+'/'+f.max+'</div></span>').join('')+'</div>':'')+
+   resHtml+
+   (battleSnap&&battleSnap.dmg!==null&&battleSnap.dmgRoom===i?'<div class="dmgpop'+(battleSnap.dmgAlly?' ally':'')+'">-'+battleSnap.dmg+'</div>':'')+
    '</div>';
  }).join('');
- if(battleSnap)$('core').textContent='核 '+Math.max(0,battleSnap.core);
- else $('core').textContent='核';
- renderPanel();
+ $('core').textContent=battleSnap?'核 '+Math.max(0,battleSnap.core):'核';
+ $('core').classList.toggle('hit',!!(battleSnap&&battleSnap.coreHit));
+ renderPanel(battleSnap);
 }
 function statLine(id){const d=RES[id];return '攻撃'+d.atk+'／妖気+'+d.youki+(d.pref.length?'／好きな環境：'+d.pref.map(e=>ENV[e].n).join('・'):'');}
-function renderPanel(){
+function renderPanel(battleSnap){
  const p=$('panel');
  if(S.phase==='apply'){
-  p.innerHTML='<h2>入居審査</h2><p>申込が'+S.applicants.length+'件。カードを選んで、入れたい空室をタップしてな。見送ってもええ。</p>'+
-   (S.applicants.length?'<div class="cards">'+S.applicants.map((id,i)=>
-    '<div class="card'+(selApp===i?' sel':'')+'" onclick="selApp='+(selApp===i?'null':i)+';render()"><img src="'+SPR[id]+'"><div class="nm">'+RES[id].n+'</div><div class="st">'+statLine(id)+'<br>'+RES[id].desc+'</div><span class="stamp">審査</span><br><button class="btn ghost" onclick="event.stopPropagation();passApp('+i+')">見送る</button></div>').join('')+'</div>'
-    :'<p>申込はもうない。</p>')+
-   '<button class="btn" onclick="toPlace()">配置と建物アクションへ</button>';
+  if(selApp>=S.applicants.length)selApp=Math.max(0,S.applicants.length-1);
+  if(!S.applicants.length){
+   p.innerHTML='<div class="stage"><div class="who" style="padding:26px 10px;font-size:15px">玄関先は静かや。<br>今週の申込はもうない。</div></div>'+
+    '<button class="btn toplace" onclick="toPlace()">配置と建物アクションへ</button>';
+  }else{
+   const id=S.applicants[selApp],d=RES[id];
+   const tabs=S.applicants.length>1
+    ?'<div class="apptabs">'+S.applicants.map((a,i)=>'<button class="apptab'+(i===selApp?' sel':'')+'" onclick="selectApp('+i+')">申込 '+(i+1)+'：'+RES[a].n+'</button>').join('')+'</div>':'';
+   const roomBtns=S.rooms.map((room,i)=>{
+    if(room.res)return '<button disabled>'+(101+i)+'号室<small>'+RES[room.res].n+' 入居中</small></button>';
+    return '<button class="'+(selApplyRoom===i?'sel':'')+'" onclick="chooseApplyRoom('+i+')">'+(101+i)+'号室<small>'+(room.env?'環境：'+ENV[room.env].n:'空室')+'</small></button>';
+   }).join('');
+   const hasVacancy=S.rooms.some(r=>!r.res);
+   p.innerHTML=tabs+
+    '<div class="stage"><span class="lamp" style="left:12px">提灯</span><span class="lamp" style="right:12px">提灯</span>'+
+    '<img class="big" src="'+SPR[id]+'"><div class="who">玄関先で申込者が待ってる（'+(selApp+1)+' / '+S.applicants.length+'件）</div></div>'+
+    '<div class="contract"><h2>入居申込書</h2><div class="nm">'+d.n+'</div>'+
+    '<table><tr><td>攻撃</td><td>'+d.atk+'</td></tr>'+
+    '<tr><td>妖気</td><td>週 +'+d.youki+'</td></tr>'+
+    '<tr><td>好きな環境</td><td>'+(d.pref.length?d.pref.map(e=>ENV[e].n).join('・'):'特になし')+'</td></tr>'+
+    '<tr><td>契約条件</td><td>襲撃のときは住んでる部屋で戦うこと</td></tr></table>'+
+    '<p class="desc">'+d.desc+'</p>'+
+    '<p class="desc"><b>入れる部屋を選んでな</b>'+(hasVacancy?'':'（空室がない……見送るしかない）')+'</p>'+
+    '<div class="roomchoice">'+roomBtns+'</div></div>'+
+    '<div class="verdict"><button class="btn stampbtn" '+(selApplyRoom===null?'disabled':'')+' onclick="approveApp()">判子を押す（入居させる）</button>'+
+    '<button class="btn passbtn" onclick="passApp()">見送る</button></div>'+
+    '<button class="btn sub toplace" onclick="toPlace()">審査を終えて配置へ</button>';
+  }
  }else if(S.phase==='place'){
   let sel='';
   if(selRoom!==null){
@@ -336,27 +471,39 @@ function renderPanel(){
    '<p><small class="note">塞ぐ・補強・通路は、その側の敵を最初の1ターン足止めする。玄関を塞ぐと住人全員の不満+1。</small></p>'+
    '<button class="btn" onclick="startBattle()">襲撃を迎える</button>';
  }else if(S.phase==='battle'){
-  p.innerHTML='<h2>襲撃中</h2><p>住人たちが戦ってる。タップで次へ。</p><div class="rowbtns"><button class="btn" onclick="battleNext()">次へ</button><button class="btn ghost" onclick="battleSkip()">早送り</button></div>';
+  const st=battleSnap||(battle?battle.steps[battle.idx]:null);
+  const qL=st?st.queueL:[],qR=st?st.queueR:[];
+  const qHtml=(label,q)=>'<span class="qside">'+label+'：'+(q.length?q.map(t=>'<img src="'+SPR[t]+'" title="'+FOE[t].n+'">').join(''):'なし')+'</span>';
+  p.innerHTML='<h2>襲撃中（'+(battle?battle.idx+1:1)+' / '+(battle?battle.steps.length:1)+'）</h2>'+
+   '<div class="queue"><b>まだ来てへん敵</b>'+qHtml('玄関側',qL)+qHtml('壁側',qR)+'</div>'+
+   '<p><small class="note">画面をタップしても次へ進むで。</small></p>'+
+   '<div class="battlebtns"><button class="btn" onclick="battleNext(true)">次へ</button>'+
+   '<button class="btn sub" onclick="toggleAuto()">自動再生 '+(battleAuto?'ON':'OFF')+'</button>'+
+   '<button class="btn ghost" onclick="battleSkip()">早送り</button></div>';
  }else if(S.phase==='settle'){
   p.innerHTML='<h2>'+S.week+'週目の精算</h2>'+S.settleLines.map(l=>'<p>'+l+'</p>').join('')+
    '<button class="btn" onclick="nextWeek()">'+(S.week>=4?'増築の朝へ':'次の週へ')+'</button>';
  }
 }
 function tapRoom(i){
- if(S.phase==='apply'){
-  if(selApp===null)return;
-  if(S.rooms[i].res){alert('そこは埋まってる。空室を選んでな。');return;}
-  const id=S.applicants.splice(selApp,1)[0];
-  S.rooms[i].res=id;S.diss[id]=S.diss[id]||0;selApp=null;save();render();
- }else if(S.phase==='place'){
+ if(S.phase==='battle'){battleNext(true);return;}
+ if(S.phase==='place'){
   if(selRoom===null)selRoom=i;
   else if(selRoom===i)selRoom=null;
   else{const t=S.rooms[selRoom].res;S.rooms[selRoom].res=S.rooms[i].res;S.rooms[i].res=t;selRoom=i;save();}
   render();
  }
 }
-function passApp(i){S.applicants.splice(i,1);selApp=null;save();render();}
-function toPlace(){S.phase='place';save();render();}
+function selectApp(i){selApp=i;selApplyRoom=null;render();}
+function chooseApplyRoom(i){if(S.rooms[i].res)return;selApplyRoom=(selApplyRoom===i?null:i);render();}
+function approveApp(){
+ if(selApplyRoom===null||S.rooms[selApplyRoom].res||!S.applicants.length)return;
+ const id=S.applicants.splice(selApp,1)[0];
+ S.rooms[selApplyRoom].res=id;S.diss[id]=S.diss[id]||0;
+ selApplyRoom=null;selApp=0;save();render();
+}
+function passApp(){if(!S.applicants.length)return;S.applicants.splice(selApp,1);selApplyRoom=null;selApp=0;save();render();}
+function toPlace(){S.phase='place';selRoom=null;save();render();}
 function transformRoom(e){
  if(selRoom===null||S.actions<=0||S.youki<3)return;
  S.youki-=3;S.actions--;
@@ -380,19 +527,22 @@ function evict(){
  save();render();
 }
 function startBattle(){
- S.phase='battle';battle=runBattle();battle.idx=0;
- $('log').classList.remove('hidden');render();showStep();
- clearInterval(battleTimer);battleTimer=setInterval(battleNext,1400);
+ S.phase='battle';selRoom=null;battle=runBattle();battle.idx=0;
+ $('log').classList.remove('hidden');showStep();armAuto();
 }
+function armAuto(){
+ clearInterval(battleTimer);
+ if(battleAuto&&battle)battleTimer=setInterval(()=>battleNext(false),1600);
+}
+function toggleAuto(){battleAuto=!battleAuto;armAuto();render(battle?battle.steps[battle.idx]:null);}
 function showStep(){
  const st=battle.steps[battle.idx];
  render(st);
- const prev=battle.idx>0?battle.steps[battle.idx-1].logs:[];
- $('log').innerHTML=(prev.length?'<div class="old">'+prev.join('<br>')+'</div>':'')+st.logs.join('<br>');
+ $('log').innerHTML=st.text+(st.sub?'<span class="sub">'+st.sub+'</span>':'');
 }
-function battleNext(){
+function battleNext(manual){
  if(!battle)return;
- if(battle.idx<battle.steps.length-1){battle.idx++;showStep();}
+ if(battle.idx<battle.steps.length-1){battle.idx++;showStep();if(manual)armAuto();}
  else finishBattle();
 }
 function battleSkip(){if(battle){battle.idx=battle.steps.length-1;showStep();finishBattle();}}
@@ -411,7 +561,7 @@ function showOverlay(html){$('overlay').innerHTML='<div class="sheet">'+html+'</
 function hideOverlay(){$('overlay').classList.add('hidden');}
 function titleScreen(){
  const saved=loadSave();
- showOverlay('<img class="banner" src="'+SPR.banner+'"><h1>ボロ平屋の魔のもの</h1><div class="sub">build 2026-12-15a（試作）／第1章・全4週</div>'+
+ showOverlay('<img class="banner" src="'+SPR.banner+'"><h1>ボロ平屋の魔のもの</h1><div class="sub">build 2026-12-15b（試作）／第1章・全4週</div>'+
  '<p>あんたは大家やない。このボロ平屋そのもの、魔のものや。屋上の核が壊れたら終わり。妖怪を住まわせて妖気を吸い、その代わりに襲撃から守ってもらおう。</p>'+
  '<p>毎週：入居審査 → 配置と建物アクション（変質・間取り操作、週2回まで）→ 襲撃。退魔師は左の玄関から、他ナワバリの妖怪は右の壁から来る。両端が前衛、中央が安全地帯や。</p>'+
  '<p>不満が10溜まった住人は出て行く。妖気が尽きると建物が朽ちて核が削れる。4週守り切ったら増築や。</p>'+
